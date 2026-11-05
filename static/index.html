@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FinWell AI</title><style>
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18223d;--line:#24304f;--text:#e8ecf7;--mute:#8b96b5;--acc:#5eead4;--acc2:#818cf8;--bad:#fb7185;--warn:#fbbf24;--blue:#60a5fa}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#1b2550 0,transparent 60%),var(--bg);color:var(--text)}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:800;color:#0b1020}
+.brand h1{font-size:19px;margin:0}.brand p{margin:0;color:var(--mute);font-size:12px}
+.pill{font-size:12px;padding:6px 12px;border-radius:999px;background:#0f2a2a;color:var(--acc);border:1px solid #1d4b4b}
+nav{display:flex;gap:6px;padding:14px 32px}nav button{background:none;border:1px solid transparent;color:var(--mute);padding:9px 16px;border-radius:10px;cursor:pointer;font-size:14px}
+nav button.on{background:var(--panel2);color:var(--text);border-color:var(--line)}
+main{padding:8px 32px 40px;max-width:1300px;margin:auto}.view{display:none}.view.on{display:block}
+.grid{display:grid;gap:16px}.k5{grid-template-columns:repeat(5,1fr)}.k2{grid-template-columns:1.3fr 1fr}.k3{grid-template-columns:repeat(3,1fr)}.k4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(180deg,var(--panel),#0f1730);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi .l{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.kpi .v{font-size:26px;font-weight:700;margin-top:6px}.kpi .s{font-size:12px;color:var(--mute);margin-top:4px}
+.hero{border-color:#1d4b4b;background:linear-gradient(135deg,#0f2a2a,#121a30)}.hero .v{color:var(--acc)}
+h3{margin:0 0 14px;font-size:15px;font-weight:600}.mute{color:var(--mute)}
+.bar{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;margin:9px 0;font-size:13px}.track{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden}.fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.gauge{display:flex;gap:22px;align-items:center}.comp{font-size:13px;margin:8px 0}.comp b{float:right}
+.story{display:flex;gap:12px;align-items:center;font-size:14px;flex-wrap:wrap}.chip{padding:5px 10px;border-radius:8px;font-size:12px;font-weight:600}
+.Duplicate{background:#3a1520;color:var(--bad)}.Internal{background:#142546;color:var(--blue)}.Refunded{background:#3a2e10;color:var(--warn)}.Valid{background:#10302a;color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--mute);font-weight:500;padding:10px;border-bottom:1px solid var(--line)}td{padding:10px;border-bottom:1px solid #1a2442}
+tr.dim td{opacity:.55}.amt{font-variant-numeric:tabular-nums;text-align:right}.pos{color:var(--acc)}
+label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}input{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:10px;font-size:14px}
+input[type=range]{padding:0;accent-color:var(--acc)}.rec{font-size:22px;font-weight:700;color:var(--acc)}
+.cmp{display:flex;gap:16px;align-items:flex-end;height:180px;margin-top:10px}.col{flex:1;text-align:center}.colbar{border-radius:10px 10px 0 0;margin:0 auto;width:70%;transition:height .4s}
+.chat{height:420px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px}.msg{max-width:78%;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.5}
+.me{align-self:flex-end;background:var(--acc2);color:#0b1020}.ai{align-self:flex-start;background:var(--panel2);border:1px solid var(--line)}
+.ai small{display:block;color:var(--mute);margin-top:8px}details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-size:12px}pre{background:#0a1022;padding:10px;border-radius:8px;font-size:11px;overflow:auto;max-height:200px}
+.row{display:flex;gap:8px;margin-top:12px}.row input{flex:1}.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0b1020;border:0;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.sugg button{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:7px 11px;border-radius:999px;font-size:12px;cursor:pointer}
+.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}.flow span{background:var(--panel2);border:1px solid var(--line);padding:8px 12px;border-radius:10px}
+@media(max-width:900px){.k5,.k2,.k3{grid-template-columns:1fr}main,header,nav{padding-left:14px;padding-right:14px}}
+.banner{display:flex;align-items:center;gap:24px;padding:22px 26px;border-radius:18px;margin-bottom:16px;background:linear-gradient(120deg,#0f2a2a 0%,#1a1f4a 60%,#2a1640 100%);border:1px solid #2b3a66}
+.banner .big{font-size:40px;font-weight:800;background:linear-gradient(90deg,#5eead4,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.banner .txt{font-size:15px;line-height:1.5}.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.badges span{font-size:11px;padding:4px 10px;border-radius:999px;background:#0b1020;border:1px solid #2b3a66;color:#c7d2fe}
+.donutwrap{display:flex;gap:18px;align-items:center}.legend{flex:1;font-size:13px}.legend div{display:flex;align-items:center;gap:8px;margin:7px 0}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}.legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+.toast{position:fixed;bottom:24px;right:24px;background:#121a30;border:1px solid #1d4b4b;color:#5eead4;padding:12px 18px;border-radius:12px;display:none;box-shadow:0 10px 30px #0008;z-index:9}
+.card{transition:transform .15s,border-color .15s}.card:hover{transform:translateY(-2px);border-color:#34457a}
+</style></head><body>
+<header><div class="brand"><div class="logo">F</div><div><h1>FinWell AI</h1><p>Privacy-first financial intelligence · Team Think Nova</p></div></div>
+<div style="display:flex;gap:10px;align-items:center"><input type="file" id="file" accept=".csv,.pdf" multiple style="display:none">
+<button class="btn" onclick="file.click()" style="padding:7px 12px;font-size:12px">Upload PDF / CSV</button>
+<button class="btn" id="sample" style="padding:7px 12px;font-size:12px;background:#18223d;color:#e8ecf7;border:1px solid #24304f">Load sample</button>
+<button class="btn" id="reset" style="padding:7px 12px;font-size:12px;background:#18223d;color:#e8ecf7;border:1px solid #24304f">Reset</button><label style="margin:0;font-size:12px">User</label><input id="uid" type="number" value="1" min="1" style="width:64px;padding:6px"><span class="pill" id="dbpill">● checking…</span><span class="pill" id="llmpill">● Gemma…</span></div></header>
+<nav><button class="on" data-v="dash">Dashboard</button><button data-v="ing">1-2 · Ingestion</button><button data-v="rec">3 · Reconciliation</button><button data-v="fin">5 · Cash flow & Debt</button><button data-v="sim">Decision Simulator</button><button data-v="ai">AI Assistant</button></nav>
+<main>
+<section class="view on" id="dash"><div class="banner"><div class="big" id="bigNum">₹0</div><div class="txt"><b>of phantom spending removed</b> by reconciling <span id="srcCount">0</span> sources: duplicates, self-transfers and refunds that other apps count as expenses.<div class="badges"><span>🧮 AI never does the maths</span><span>📄 Reads bank PDFs</span><span>🔒 Gemma runs locally</span><span>🧾 Every number has a receipt</span></div></div></div><div class="grid k5" id="kpis"></div>
+<div class="card" style="margin-top:16px"><div class="flow"><b>Pipeline</b><span>Sources (PDF/CSV)</span>→<span>Ingest & validate</span>→<span>Reconcile</span>→<span>SQLite</span>→<span>Deterministic engine</span>→<span>GenAI explains</span><span style="margin-left:auto;color:var(--acc)">LLM never does arithmetic</span></div></div>
+<div class="grid k2" style="margin-top:16px"><div class="card"><h3>Where the money really went</h3><div class="donutwrap"><svg id="donut" width="170" height="170"></svg><div class="legend" id="cats"></div></div></div>
+<div class="card"><h3>Financial health</h3><div class="gauge"><svg id="gauge" width="150" height="150"></svg><div style="flex:1" id="comps"></div></div><div id="tips" style="font-size:13px;margin-top:10px"></div></div></div></section>
+<section class="view" id="ing"><div class="card"><h3>Ingestion pipeline</h3><div class="flow" style="margin-bottom:12px"><span>Validate PDF</span>→<span>SHA-256 duplicate check</span>→<span>Extract text (pdfplumber/OCR)</span>→<span>Clean</span>→<span>Classify document</span>→<span>Chunk → ChromaDB</span>→<span>Parse → Normalize → Validate</span>→<span>MySQL</span></div>
+<p class="mute" style="font-size:13px">PDF statements run through the full pipeline; CSV exports (UPI apps, cards) are mapped, validated and stored in the same MySQL tables.</p>
+<table><thead><tr><th>#</th><th>File</th><th>Detected type</th><th>Pages</th><th>Status</th><th>Uploaded</th></tr></thead><tbody id="ups"></tbody></table></div>
+<div class="card" style="margin-top:16px"><h3>Last upload: pipeline result</h3><pre id="csvprev" class="mute">Upload a PDF or CSV to see the pipeline output.</pre></div></section>
+<section class="view" id="rec"><div class="card"><div class="story" id="story"></div></div>
+<div class="card" style="margin-top:16px;overflow:auto"><table><thead><tr><th>#</th><th>Date</th><th>Source</th><th>Description</th><th>Merchant</th><th class="amt">Amount</th><th>Category</th><th>Status</th><th>Conf.</th><th>Why</th></tr></thead><tbody id="tx"></tbody></table></div></section>
+<section class="view" id="fin"><div class="grid k4" id="finkpi"></div>
+<div class="grid k2" style="margin-top:16px"><div class="card"><h3>Outstanding debt</h3><table><thead><tr><th>Loan</th><th class="amt">Outstanding</th><th>Rate</th><th>Months</th><th class="amt">EMI</th><th class="amt">Interest left</th></tr></thead><tbody id="loans"></tbody></table>
+<div class="row"><input id="lN" placeholder="Loan name"><input id="lP" type="number" placeholder="Principal"><input id="lR" type="number" placeholder="Rate %"><input id="lM" type="number" placeholder="Months"><button class="btn" id="addLoan">Add</button></div></div>
+<div class="card"><h3>Emergency fund</h3><div id="ef"></div><div class="row"><input id="lb" type="number" placeholder="Liquid savings ₹"><button class="btn" id="setLb">Update</button></div></div></div>
+<div class="grid k2" style="margin-top:16px"><div class="card"><h3>Monthly cash flow</h3><div id="cf"></div></div>
+<div class="card"><h3>EMI & amortization</h3><div class="row" style="margin-top:0"><input id="aP" type="number" value="1000000"><input id="aR" type="number" value="9" step="0.1"><input id="aM" type="number" value="120"><button class="btn" id="amort">Calc</button></div><div id="amortOut" style="margin-top:10px;font-size:13px"></div></div></div></section>
+<section class="view" id="sim"><div class="grid k2"><div class="card"><h3>Loan prepayment vs investing a lump sum</h3><div class="grid k2" style="gap:12px">
+<div><label>Loan outstanding (₹)</label><input id="sP" type="number" value="2500000"></div><div><label>Loan interest rate (%)</label><input id="sR" type="number" value="8.5" step="0.1"></div>
+<div><label>Months remaining</label><input id="sM" type="number" value="180"></div><div><label>Lump sum available (₹)</label><input id="sL" type="number" value="300000"></div></div>
+<div style="margin-top:16px"><label>Expected investment return: <b id="retv">12</b>% p.a.</label><input id="sI" type="range" min="4" max="16" step="0.5" value="12"></div><p class="mute" style="font-size:12px" id="assume"></p></div>
+<div class="card"><h3>Recommendation</h3><div class="rec" id="recom"></div><div class="mute" style="font-size:13px;margin-top:4px" id="recsub"></div><div class="cmp" id="cmp"></div></div></div></section>
+<section class="view" id="ai"><div class="card"><div class="sugg"><button>How am I doing?</button><button>How much debt do I have?</button><button>Is my emergency fund enough?</button><button>What is my account number and statement period?</button><button>Should I prepay 300000 on my 2500000 loan at 8.5% for 180 months or invest?</button><button>EMI for 1000000 at 9% for 10 years</button></div>
+<div class="chat" id="chat"><div class="msg ai">Hi! I'm FinWell AI. Every number I give comes from the verified engine. Open the tool trace to check it.</div></div>
+<div class="row"><input id="q" placeholder="Ask about your finances…"><button class="btn" id="send">Ask</button></div></div></section>
+</main><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),inr=x=>"₹"+Math.round(x||0).toLocaleString("en-IN");
+const U=()=>+$("uid").value||1;
+async function J(r){const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail?(typeof j.detail==="string"?j.detail:JSON.stringify(j.detail)):r.statusText);return j}
+const get=p=>fetch(p).then(J),post=(p,b={})=>fetch(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(J);
+const guard=f=>async(...a)=>{try{return await f(...a)}catch(e){toast("⚠️ "+e.message,6000)}};
+const ROUTES={dash:"/dashboard",ing:"/ingestion",rec:"/reconciliation",fin:"/finances",sim:"/simulator",ai:"/assistant"},TITLES={dash:"Dashboard",ing:"Ingestion",rec:"Reconciliation",fin:"Cash flow & Debt",sim:"Decision Simulator",ai:"AI Assistant"};
+function show(v,push){document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("on"));document.querySelector(`nav button[data-v="${v}"]`).classList.add("on");$(v).classList.add("on");document.title="FinWell AI · "+TITLES[v];if(push&&location.pathname!==ROUTES[v])history.pushState({v},"",ROUTES[v])}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.v,true));
+const fromPath=()=>Object.keys(ROUTES).find(k=>ROUTES[k]===location.pathname)||"dash";window.onpopstate=()=>show(fromPath(),false);
+function countUp(el,to){const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=inr(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function toast(m,ms){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);if(ms)t._h=setTimeout(()=>t.style.display="none",ms)}
+const refresh=guard(async rep=>{rep=rep||await get("/api/report?user_id="+U());const [tx,docs]=await Promise.all([get("/api/transactions?user_id="+U()),get("/api/documents?user_id="+U()).catch(()=>({documents:[]}))]);rep.uploads=docs.documents||[];render(rep,tx.transactions)});
+async function llmStatus(){try{const s=await get("/api/llm/status");$("llmpill").textContent=s.online?"● "+s.model:"● Gemma offline";$("llmpill").style.color=s.online?"":"#fbbf24";$("llmpill").title="Vector store: "+s.vector_store}catch(e){$("llmpill").textContent="● Gemma ?"}}
+async function dbStatus(){try{const h=await get("/health");$("dbpill").textContent=h.mysql?"● FastAPI · "+(String(h.database).includes("SQLite")?"SQLite":"MySQL"):"● DB offline";$("dbpill").style.color=h.mysql?"":"#fb7185"}catch(e){$("dbpill").textContent="● API offline"}}
+function render(R,tx){const s=R.summary,h=R.health,d=R.debt,e=R.emergency_fund,cf=R.cash_flow;
+ const k=[["Income",inr(s.income),"Salary + interest"],["Real expenses",inr(s.expenses),"After reconciliation"],["Savings rate",s.savings_rate_pct+"%",inr(s.net_savings)+" net after SIPs"],["Health score",h.score+"/100","Savings · debt · buffer"],["Double-count prevented",inr(s.overcount_prevented),"Naive total "+inr(s.naive_expenses)]];
+ $("kpis").innerHTML=k.map((x,i)=>`<div class="card kpi ${i==4?"hero":""}"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join("");
+ const cats=Object.entries(s.by_category),tot=cats.reduce((a,b)=>a+b[1],0)||1,PAL=["#5eead4","#818cf8","#fbbf24","#fb7185","#60a5fa","#a78bfa","#34d399","#f472b6","#94a3b8"];
+ let acc=0;const RD=62,CD=2*Math.PI*RD;$("donut").innerHTML=cats.map(([c,v],i)=>{const seg=CD*v/tot,el=`<circle cx="85" cy="85" r="${RD}" fill="none" stroke="${PAL[i%9]}" stroke-width="22" stroke-dasharray="${seg} ${CD-seg}" stroke-dashoffset="${-acc}" transform="rotate(-90 85 85)"/>`;acc+=seg;return el}).join("")+`<text x="85" y="82" text-anchor="middle" fill="#8b96b5" font-size="11">Real spend</text><text x="85" y="100" text-anchor="middle" fill="#e8ecf7" font-size="16" font-weight="700">${inr(tot)}</text>`;
+ $("cats").innerHTML=cats.map(([c,v],i)=>`<div><i style="background:${PAL[i%9]}"></i>${c}<b>${inr(v)} · ${Math.round(100*v/tot)}%</b></div>`).join("");
+ countUp($("bigNum"),s.overcount_prevented);$("srcCount").textContent=(R.sources||[]).length;
+ const Rr=60,C=2*Math.PI*Rr,col=h.score>=70?"#5eead4":h.score>=45?"#fbbf24":"#fb7185";
+ $("gauge").innerHTML=`<circle cx="75" cy="75" r="${Rr}" stroke="#18223d" stroke-width="14" fill="none"/><circle cx="75" cy="75" r="${Rr}" stroke="${col}" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="${C*h.score/100} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="82" text-anchor="middle" fill="#e8ecf7" font-size="30" font-weight="700">${h.score}</text>`;
+ $("comps").innerHTML=`<div class="comp">Savings rate ${h.savings_rate_pct}% <b>${h.components.savings}/40</b></div><div class="comp">EMI / income ${h.debt_to_income_pct}% <b>${h.components.debt}/30</b></div><div class="comp">Emergency ${h.emergency_months} mo <b>${h.components.emergency}/30</b></div>`;
+ $("tips").innerHTML=h.tips.map(t=>`<div style="margin:6px 0">⚠️ ${t}</div>`).join("");
+ $("ups").innerHTML=R.uploads.map(u=>`<tr><td>${u.document_id}</td><td>${u.original_filename}</td><td><span class="chip Internal">${u.document_type}</span></td><td>${u.page_count||"-"}</td><td><span class="chip ${u.processing_status==="completed"?"Valid":u.processing_status==="failed"?"Duplicate":"Refunded"}">${u.processing_status}</span></td><td class="mute">${String(u.uploaded_at||"").replace("T"," ").slice(0,16)}</td></tr>`).join("")||`<tr><td colspan="6" class="mute">No documents yet. Upload a statement or click Load sample.</td></tr>`;
+ const c=s.status_counts,cls=x=>x.split(" ")[0];
+ $("story").innerHTML=`<b>${tx.length} raw records</b> → <span class="chip Duplicate">${c.Duplicate||0} duplicates</span><span class="chip Internal">${c["Internal transfer"]||0} internal transfers</span><span class="chip Refunded">${c.Refunded||0} refund-matched</span> → <span class="chip Valid">${c.Valid||0} true transactions</span><span class="mute" style="margin-left:auto">${inr(s.overcount_prevented)} of false spending removed</span>`;
+ $("tx").innerHTML=tx.map(r=>`<tr class="${r.status!="Valid"?"dim":""}"><td>${r.id}</td><td>${r.date}</td><td>${r.source}</td><td>${r.description}</td><td>${r.merchant}</td><td class="amt ${r.amount>0?"pos":""}">${inr(r.amount)}</td><td>${r.category}</td><td><span class="chip ${cls(r.status)}">${r.status}</span></td><td>${r.confidence}</td><td class="mute">${r.note}</td></tr>`).join("");
+ $("finkpi").innerHTML=[["Total debt",inr(d.total_outstanding),d.loans.length+" loans"],["Monthly EMIs",inr(d.total_emi),d.debt_to_income_pct+"% of income · "+d.status],["Fixed vs discretionary",cf.fixed_pct+"% fixed",inr(cf.discretionary_expenses)+" discretionary"],["Emergency cover",e.months_covered+" months","Target 6 months"]].map(x=>`<div class="card kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join("");
+ $("loans").innerHTML=d.loans.map(l=>`<tr><td>${l.name}</td><td class="amt">${inr(l.principal)}</td><td>${l.rate}%</td><td>${l.months_left}</td><td class="amt">${inr(l.emi)}</td><td class="amt">${inr(l.interest_remaining)}</td></tr>`).join("");
+ $("ef").innerHTML=`<div class="bar"><span>Covered</span><div class="track"><div class="fill" style="width:${Math.min(100,100*e.months_covered/6)}%"></div></div><span class="amt">${e.months_covered}/6 mo</span></div><div class="comp">Monthly expenses <b>${inr(e.monthly_expenses)}</b></div><div class="comp">Liquid savings <b>${inr(e.liquid_balance)}</b></div><div class="comp">Target (6 months) <b>${inr(e.target_6_months)}</b></div><div class="comp">Gap <b>${inr(e.gap)}</b></div><div class="comp">Time to target at current pace <b>${e.months_to_target} months</b></div>`;
+ const m=Math.max(...cf.months.map(x=>Math.max(x.inflow,x.outflow)),1);
+ $("cf").innerHTML=cf.months.map(x=>`<div class="comp"><b style="float:none">${x.month}</b> · net ${inr(x.net)}</div><div class="bar"><span>Inflow</span><div class="track"><div class="fill" style="width:${100*x.inflow/m}%"></div></div><span class="amt">${inr(x.inflow)}</span></div><div class="bar"><span>Outflow</span><div class="track"><div class="fill" style="width:${100*x.outflow/m}%;background:#fb7185"></div></div><span class="amt">${inr(x.outflow)}</span></div>`).join("");
+}
+const sim=guard(async()=>{$("retv").textContent=$("sI").value;const r=await post("/api/simulate",{principal:+$("sP").value,rate:+$("sR").value,months:+$("sM").value,lump:+$("sL").value,ret:+$("sI").value});
+ $("recom").textContent=r.better_option;$("recsub").textContent=`EMI ${inr(r.emi)} · prepaying cuts ${r.tenure_reduced_months} months, saves ${inr(r.interest_saved)} interest · break-even return ${r.breakeven_return_pct}%`;
+ $("assume").textContent="Assumptions: "+r.assumptions+". Computed by the Python engine, not the LLM.";const mx=Math.max(r.prepay_benefit,r.invest_benefit,1);
+ $("cmp").innerHTML=[["Prepay loan",r.prepay_benefit,"#818cf8"],["Invest (post-tax)",r.invest_benefit,"#5eead4"]].map(([l,v,c])=>`<div class="col"><div style="font-weight:700;margin-bottom:6px">${inr(v)}</div><div class="colbar" style="height:${130*v/mx}px;background:${c}"></div><div class="mute" style="font-size:12px;margin-top:6px">${l}</div></div>`).join("")});
+["sP","sR","sM","sL","sI"].forEach(i=>$(i).addEventListener("input",sim));
+$("amort").onclick=guard(async()=>{const r=await get(`/api/amortization?principal=${$("aP").value}&rate=${$("aR").value}&months=${$("aM").value}`);
+ $("amortOut").innerHTML=`<div class="comp">EMI <b>${inr(r.emi)}</b></div><div class="comp">Total interest <b>${inr(r.total_interest)}</b></div><div class="comp">Total paid <b>${inr(r.total_paid)}</b></div><table><thead><tr><th>Month</th><th class="amt">Interest</th><th class="amt">Principal</th><th class="amt">Balance</th></tr></thead><tbody>${r.schedule.slice(0,6).map(x=>`<tr><td>${x.month}</td><td class="amt">${inr(x.interest)}</td><td class="amt">${inr(x.principal)}</td><td class="amt">${inr(x.balance)}</td></tr>`).join("")}</tbody></table>`});
+$("addLoan").onclick=guard(async()=>refresh(await post("/api/loans",{user_id:U(),name:$("lN").value||"Loan",principal:+$("lP").value,rate:+$("lR").value,months_left:+$("lM").value})));
+$("setLb").onclick=guard(async()=>refresh(await post("/api/settings",{user_id:U(),liquid_balance:+$("lb").value})));
+$("sample").onclick=guard(async()=>{toast("Running sample PDF + CSVs through the pipeline…");const r=await post("/api/demo?user_id="+U());$("csvprev").textContent=JSON.stringify(r.ingestion,null,2);refresh(r.report);toast("✅ Sample data loaded",2500)});
+$("reset").onclick=guard(async()=>{await post("/api/reset?user_id="+U());toast("Cleared user "+U(),2000);refresh()});$("uid").onchange=()=>refresh();
+$("file").onchange=async e=>{const out=[];for(const f of e.target.files){toast("📄 Processing "+f.name+"…");const fd=new FormData();fd.append("user_id",U());fd.append("file",f);
+ try{const r=await fetch(f.name.toLowerCase().endsWith(".pdf")?"/api/upload":"/api/upload-csv",{method:"POST",body:fd}).then(J);out.push({file:f.name,...r})}catch(err){out.push({file:f.name,error:err.message})}}
+ $("csvprev").textContent=JSON.stringify(out,null,2);const ok=out.filter(x=>!x.error).length;toast(ok===out.length?"✅ "+ok+" file(s) processed":"⚠️ "+(out.length-ok)+" failed: "+out.filter(x=>x.error).map(x=>x.error).join("; "),6000);
+ refresh();show("ing",true);e.target.value=""};
+const md=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+async function ask(q){if(!q)return;const ch=$("chat");ch.insertAdjacentHTML("beforeend",`<div class="msg me">${md(q)}</div><div class="msg ai" id="pend">Thinking…</div>`);$("q").value="";ch.scrollTop=1e9;
+ let r;try{r=await post("/api/chat",{user_id:U(),question:q})}catch(err){r={answer:"⚠️ "+err.message,mode:"error",trace:{}}}$("pend").remove();ch.insertAdjacentHTML("beforeend",`<div class="msg ai">${md(r.answer)}<small>${r.mode} · tool <b>${(r.trace||{}).tool||"-"}</b> chosen by ${(r.trace||{}).selected_by==="gemma"?"Gemma":"rules"} · numbers from deterministic engine</small><details><summary>🧾 Verifiable tool trace</summary><pre>${JSON.stringify(r.trace,null,2)}</pre></details></div>`);ch.scrollTop=1e9}
+$("send").onclick=()=>ask($("q").value);$("q").onkeydown=e=>{if(e.key==="Enter")ask($("q").value)};document.querySelectorAll(".sugg button").forEach(b=>b.onclick=()=>ask(b.textContent));
+show(fromPath(),false);dbStatus();llmStatus();refresh();sim();
+</script></body></html>
