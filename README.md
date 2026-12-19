@@ -1,16 +1,28 @@
-# FinWell AI
+![FinWell AI — excluding a duplicate reduces reported spending from ₹2,400 to ₹1,200](docs/finwell.svg)
+
+<div align="center">
 
 [![Engine tests](https://github.com/Hari-Priyan08/FINWELL_final/actions/workflows/engine.yml/badge.svg)](https://github.com/Hari-Priyan08/FINWELL_final/actions/workflows/engine.yml)
 
-**Personal finance dashboard** &nbsp; / &nbsp; React · FastAPI · Python · Ollama
+[Quick start](#run-locally) · [Demo walkthrough](#try-the-demo) · [Sample statements](sample_data/) · [Calculation engine](analytics/engine.py) · [API](api/routes/)
 
-One purchase can appear in both a bank statement and a payment app. FinWell brings those records together, flags overlaps and shows how much the difference changes a monthly report.
+</div>
 
-[Run locally](#run-locally) · [Try the demo](#try-the-demo) · [Calculation engine](analytics/engine.py) · [API routes](api/routes/)
+## What did I actually spend?
 
-## Follow the money
+I built **FinWell AI** to answer a question that gets surprisingly hard when the same purchase appears in a bank statement and a payment app. FinWell brings the records together, flags possible overlaps for review and shows how they affect the cash left at the end of the month.
 
-A synthetic example from the [regression tests](tests/test_finwell_demo.py) shows why reconciliation comes before reporting.
+| In the dashboard | What you can do |
+|---|---|
+| **Import** | Bring in statement PDFs and transaction CSVs, then inspect the extracted records. |
+| **Reconcile** | Review potential duplicates, refunds and transfers before counting expenses. |
+| **Overview** | Compare income, spending, investments and available cash. |
+| **Loan simulator** | Change an extra repayment and compare the schedule with the baseline. |
+| **Local Q&A** | Ask Gemma to explain the numbers using the report and relevant document excerpts. |
+
+## One purchase, two records
+
+Say a ₹1,200 grocery purchase appears in both exports. Adding every debit would double the grocery bill. Here’s how the [tested example](tests/test_finwell_demo.py) treats each entry.
 
 | Input | Treatment | Effect |
 |---|---|---:|
@@ -20,19 +32,7 @@ A synthetic example from the [regression tests](tests/test_finwell_demo.py) show
 | Investment purchase | Tracked separately | −₹2,000 |
 | **Cash remaining** | **After spending and investment** | **₹26,800** |
 
-Without the duplicate flag, spending would appear to be ₹2,400. The test starts with classified records and checks the arithmetic. It does not measure duplicate detection accuracy.
-
-```mermaid
-flowchart TD
-    A["Statement PDF"] --> C["Normalize transactions"]
-    B["Bank or payment CSV"] --> C
-    C --> D["Reconcile merchants, transfers and refunds"]
-    D --> E["Python calculations"]
-    E --> F["React dashboard"]
-    E --> G["Gemma explanations"]
-    A --> H["Searchable document chunks"]
-    H --> G
-```
+**₹30,000 − ₹1,200 − ₹2,000 = ₹26,800.** The second grocery row is already marked as a duplicate in the test. This checks how the engine handles the flag. Matching accuracy needs a separate evaluation.
 
 ## Run locally
 
@@ -62,6 +62,22 @@ Open [Overview](http://127.0.0.1:8000/overview), [classic dashboard](http://127.
 
 **Use synthetic data.** This prototype allows broad CORS access and uses numeric user IDs. Keep the service on localhost. Do not publish statements, databases, credentials or extracted document text.
 
+## How the app works
+
+The React and TypeScript dashboard calls FastAPI. Python calculates the totals and repayment schedules. The optional local model explains those results, so the calculation tests run even when Ollama is offline.
+
+```mermaid
+flowchart TD
+    A["Statement PDF"] --> C["Normalize transactions"]
+    B["Bank or payment CSV"] --> C
+    C --> D["Reconcile merchants, transfers and refunds"]
+    D --> E["Python calculations"]
+    E --> F["React dashboard"]
+    E --> G["Gemma explanations"]
+    A --> H["Searchable document chunks"]
+    H --> G
+```
+
 ### Optional services
 
 | Capability | Setup |
@@ -87,3 +103,8 @@ These three checks cover duplicate exclusion, investment accounting, zero-intere
 | How do explanations reach the UI? | [Analytics service](services/analytics_service.py) · [UI adapter](api/routes/ui_compat.py) |
 
 FinWell is a prototype for exploring and reconciling financial data. Its scenarios depend on the supplied inputs and assumptions.
+
+
+---
+
+Built by [Hari Priyan R](https://github.com/Hari-Priyan08) · [Explore the example data](sample_data/) · [View test runs](https://github.com/Hari-Priyan08/FINWELL_final/actions/workflows/engine.yml)

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 306" role="img" aria-labelledby="title">
+<title id="title">FinWell AI. In this example, excluding a duplicate reduces reported spending from 2,400 to 1,200 rupees.</title>
+<rect width="1080" height="306" rx="22" fill="#0b1d30"/>
+<g font-family="Arial, sans-serif" fill="#f4fafc">
+<g transform="translate(48 47)" fill="#60e6bf"><rect width="14" height="44" rx="5"/><rect x="21" width="14" height="30" rx="5"/><rect x="42" width="14" height="16" rx="5"/></g>
+<text x="122" y="79" fill="#76efcb" font-size="19" letter-spacing="4">PERSONAL FINANCE</text>
+<text x="44" y="178" font-size="80" font-weight="bold" letter-spacing="-3">FinWell AI</text>
+<text x="49" y="235" font-size="25" fill="#c5d9e8">Two records. One purchase.</text>
+<rect x="506" y="30" width="544" height="246" rx="16" fill="#142e45"/>
+<g transform="translate(540 0)" font-size="20">
+<text y="72" fill="#b7cde0" letter-spacing="2" font-size="16">SAMPLE SPENDING  /  INR</text>
+<text y="117">Before review</text><text x="472" y="117" text-anchor="end" font-weight="bold">2,400</text>
+<rect y="132" width="472" height="15" rx="7" fill="#9cb6fc"/>
+<text y="199">After duplicate exclusion</text><text x="472" y="199" text-anchor="end" fill="#76efcb" font-weight="bold">1,200</text>
+<rect y="214" width="236" height="15" rx="7" fill="#60e6bf"/>
+</g></g></svg>
