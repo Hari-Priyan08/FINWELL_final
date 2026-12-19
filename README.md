@@ -1,5 +1,7 @@
 # FinWell AI
 
+[![Engine tests](https://github.com/Hari-Priyan08/FINWELL_final/actions/workflows/engine.yml/badge.svg)](https://github.com/Hari-Priyan08/FINWELL_final/actions/workflows/engine.yml)
+
 **Personal finance dashboard** &nbsp; / &nbsp; React · FastAPI · Python · Ollama
 
 One purchase can appear in both a bank statement and a payment app. FinWell brings those records together, flags overlaps and shows how much the difference changes a monthly report.
